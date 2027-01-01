@@ -1,5 +1,5 @@
 import "../styles/Forecast.css";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import useGeolocation from "./Geolocation";
 import "ldrs/ring";
 

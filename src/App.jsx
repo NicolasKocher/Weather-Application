@@ -22,7 +22,7 @@ function App() {
     }
   });
 
-  // Dark Mode beim Start anwenden
+  // Dark Mode auf document.body anwenden
   useEffect(() => {
     if (isDarkMode) {
       document.body.classList.add("dark-mode");
@@ -31,18 +31,11 @@ function App() {
       document.body.classList.add("light-mode");
       document.body.classList.remove("dark-mode");
     }
-  }, []);
+  }, [isDarkMode]);
 
   const toggleDarkMode = (checked) => {
     setDarkMode(checked);
     localStorage.setItem("darkMode", JSON.stringify(checked));
-    if (checked) {
-      document.body.classList.add("dark-mode");
-      document.body.classList.remove("light-mode");
-    } else {
-      document.body.classList.add("light-mode");
-      document.body.classList.remove("dark-mode");
-    }
   };
 
   return (
